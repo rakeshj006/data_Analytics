@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InsightLab Analytics</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Workspace controls">
+      <div class="brand">
+        <div class="brand-mark">IL</div>
+        <div>
+          <h1>InsightLab</h1>
+          <p>Analytics Console</p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-title">Dataset</div>
+        <label class="file-drop" for="csvInput">
+          <span class="file-icon">CSV</span>
+          <span id="fileName">Drop or choose a CSV</span>
+        </label>
+        <input id="csvInput" type="file" accept=".csv,text/csv">
+        <div class="button-row">
+          <button id="sampleBtn" class="btn primary" type="button">Load sample</button>
+          <button id="resetBtn" class="btn ghost" type="button">Reset</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">Refine</div>
+        <label class="field">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="Any value">
+        </label>
+        <label class="field">
+          <span>Category</span>
+          <select id="categoryColumn"></select>
+        </label>
+        <label class="field">
+          <span>Value</span>
+          <select id="categoryValue"></select>
+        </label>
+        <label class="field split">
+          <span>Outlier z-score</span>
+          <output id="zScoreOut">2.0</output>
+        </label>
+        <input id="zScore" type="range" min="1.5" max="3.5" step="0.1" value="2.0">
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">Chart</div>
+        <div class="segmented" role="group" aria-label="Chart type">
+          <button class="seg active" data-chart="bar" type="button">Bar</button>
+          <button class="seg" data-chart="line" type="button">Line</button>
+          <button class="seg" data-chart="scatter" type="button">Scatter</button>
+        </div>
+        <label class="field">
+          <span>X axis</span>
+          <select id="xColumn"></select>
+        </label>
+        <label class="field">
+          <span>Y axis</span>
+          <select id="yColumn"></select>
+        </label>
+      </section>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Interactive AI Analytics</p>
+          <h2 id="datasetTitle">No dataset loaded</h2>
+        </div>
+        <div class="top-actions">
+          <button id="exportBtn" class="btn secondary" type="button">Export report</button>
+        </div>
+      </header>
+
+      <section class="kpi-grid" id="kpiGrid" aria-live="polite"></section>
+
+      <section class="analysis-grid">
+        <div class="surface chart-surface">
+          <div class="surface-head">
+            <div>
+              <h3 id="chartTitle">Explorer</h3>
+              <p id="chartSub">Load data to begin</p>
+            </div>
+            <div id="rowBadge" class="badge">0 rows</div>
+          </div>
+          <canvas id="mainChart" width="960" height="420"></canvas>
+        </div>
+
+        <div class="surface ai-surface">
+          <div class="surface-head">
+            <div>
+              <h3>AI Analyst</h3>
+              <p id="aiMood">Waiting for data</p>
+            </div>
+            <button id="suggestBtn" class="icon-btn" type="button" title="Generate insight">AI</button>
+          </div>
+          <div id="aiFeed" class="ai-feed" aria-live="polite"></div>
+          <form id="aiForm" class="ai-form">
+            <input id="aiPrompt" type="text" placeholder="Ask the analyst...">
+            <button class="btn primary" type="submit">Ask</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <div class="surface">
+          <div class="surface-head">
+            <div>
+              <h3>Column Profile</h3>
+              <p id="profileSub">Numeric and category structure</p>
+            </div>
+          </div>
+          <div id="profileList" class="profile-list"></div>
+        </div>
+
+        <div class="surface">
+          <div class="surface-head">
+            <div>
+              <h3>Correlation Matrix</h3>
+              <p id="corrSub">Pearson coefficients</p>
+            </div>
+          </div>
+          <div id="corrMatrix" class="corr-matrix"></div>
+        </div>
+
+        <div class="surface">
+          <div class="surface-head">
+            <div>
+              <h3>Anomalies</h3>
+              <p id="anomSub">Z-score screening</p>
+            </div>
+          </div>
+          <div id="anomalyList" class="anomaly-list"></div>
+        </div>
+      </section>
+
+      <section class="surface table-surface">
+        <div class="surface-head">
+          <div>
+            <h3>Data Table</h3>
+            <p id="tableSub">Preview</p>
+          </div>
+          <div class="badge" id="colBadge">0 columns</div>
+        </div>
+        <div class="table-wrap">
+          <table id="dataTable"></table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
